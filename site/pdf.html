@@ -118,6 +118,30 @@
     letter-spacing: 0.1em;
     color: #888880;
   }
+  /* 하단 모서리: 상단(WORKS / 페이지 번호)과 대칭, 그리드와 무관하게 고정 */
+  .page-footer {
+    position: absolute;
+    left: 13mm;
+    right: 13mm;
+    bottom: 9mm;
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+  }
+  .page-footer .f-port {
+    font-family: 'Michroma', sans-serif;
+    font-size: 11px;
+    letter-spacing: 0.28em;
+    color: #888880;
+    line-height: 1;
+  }
+  .page-footer .f-name {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 18px;
+    letter-spacing: 0.1em;
+    color: #888880;
+    line-height: 1;
+  }
   .grid {
     flex: 1;
     display: grid;
@@ -253,7 +277,8 @@
         '<div class="title">WORKS</div>' +
         '<div class="pageno">' + (p + 1) + ' / ' + totalPages + '</div>' +
       '</div>' +
-      gridHtml;
+      gridHtml +
+      '<div class="page-footer"><div class="f-port">PORTFOLIO</div><div class="f-name">SUHO SONG</div></div>';
     root.appendChild(page);
   }
   function escapeHtml(s) {
