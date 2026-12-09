@@ -127,6 +127,20 @@
     gap: 4mm 5mm;
     min-height: 0;
   }
+  /* 9개 미만인 페이지(마지막 장): 줄 단위로 가운데 정렬, 줄 높이는 3x3과 동일 */
+  .grid.partial {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 4mm;
+  }
+  .grid.partial .row {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 5mm;
+    height: calc((100% - 8mm) / 3);
+  }
   .item {
     display: flex;
     flex-direction: column;
@@ -177,6 +191,8 @@
     return svg;
   }
   var PER_PAGE = 9;
+  // 마지막 장 개수별 줄 구성 (위에서부터 한 줄에 몇 개)
+  var PARTIAL_ROWS = { 1:[1], 2:[2], 3:[3], 4:[2,2], 5:[3,2], 6:[3,3], 7:[3,3,1], 8:[3,3,2] };
   var root = document.getElementById('root');
   var cover = document.createElement('div');
   cover.className = 'page cover';
@@ -220,13 +236,24 @@
         '</div>' +
         '<div class="title">' + escapeHtml(w.title) + '</div>' +
         '</a>';
-    }).join('');
+    });
+    var gridHtml;
+    if (slice.length < PER_PAGE) {
+      var k = 0;
+      gridHtml = '<div class="grid partial">' +
+        PARTIAL_ROWS[slice.length].map(function(c) {
+          var row = items.slice(k, k + c); k += c;
+          return '<div class="row">' + row.join('') + '</div>';
+        }).join('') + '</div>';
+    } else {
+      gridHtml = '<div class="grid">' + items.join('') + '</div>';
+    }
     page.innerHTML =
       '<div class="page-header">' +
         '<div class="title">WORKS</div>' +
         '<div class="pageno">' + (p + 1) + ' / ' + totalPages + '</div>' +
       '</div>' +
-      '<div class="grid">' + items + '</div>';
+      gridHtml;
     root.appendChild(page);
   }
   function escapeHtml(s) {
